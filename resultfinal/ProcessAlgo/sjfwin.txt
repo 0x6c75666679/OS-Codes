@@ -1,0 +1,91 @@
+=========================================================
+      SJF SCHEDULING ANALYSIS - CONSTANT WORKLOAD
+      Platform: WINDOWS
+      Same 10 processes for fair OS comparison
+=========================================================
+
+=== Process Execution Results (SJF) ===
+PID  Operation           Arrival  Burst  Priority  Wait  Turnaround  Response  Start(ms) End(ms)  Exec(ms)
+-----------------------------------------------------------------------------------------------------------
+1    Transaction        0       4      3         0     4           0         1223693   1223713   19.8    
+2    Authentication     0       4      1         16    20          16        1223780   1223801   20.3    
+3    Reporting          1       2      4         5     7           5         1223713   1223730   16.7    
+4    Logging            1       4      3         19    23          19        1223801   1223811   10.7    
+5    Authentication     1       1      3         3     4           3         1223713   1223713   0.1     
+6    Authentication     2       2      3         6     8           6         1223730   1223746   16.0    
+7    Reporting          2       3      2         8     11          8         1223746   1223763   17.8    
+8    Logging            2       5      4         22    27          22        1223811   1223827   15.9    
+9    Transaction        3       3      1         10    13          10        1223763   1223780   16.9    
+10   Logging            3       1      1         2     3           2         1223713   1223713   0.0     
+
+=== Summary Statistics (SJF) ===
+Average Waiting Time:         9.10 ms
+Average Turnaround Time:     12.00 ms
+Average Response Time:        9.10 ms
+Average Execution Time:       2.90 ms
+Final Transaction Units:      1000
+Total Transactions:              2
+Total Execution Time:          135 ms
+Total Real Time:               135 ms
+
+1. TIME METRICS (SJF):
+   -------------------
+   Average Turnaround Time:     12.00 ms
+   Average Waiting Time:         9.10 ms
+   Average Response Time:        9.10 ms
+   Average Execution Time:       2.90 ms
+   Average Latency:             51.87 ms
+   Average Overhead:            10.71 ms
+
+2. SYSTEM PERFORMANCE:
+   --------------------
+   CPU Utilization:            100.00 %
+   Throughput:                  74.04 processes/second
+
+3. OVERHEAD ANALYSIS:
+   -------------------
+   Total Program Time:         135055 us
+   Total Execution Time:       134213 us
+   Total Overhead Time:        107107 us
+   Scheduler Overhead:            842 us
+   Per-process Context Switch:     84 us
+
+4. MICROSECOND TIMINGS:
+   ---------------------
+   Total Latency:             518731 us
+   Program Start:           1223693406 us (absolute)
+   Program End:             1223828461 us (absolute)
+   Execution Duration:        135055 us
+   Real Time Duration:        135055 us
+   Efficiency Ratio:           99.38 %
+
+5. PLATFORM INFORMATION:
+   ----------------------
+   Platform:                Windows
+   CPU Cores:               2
+   Total RAM:               4076 MB
+
+6. CONSTANT WORKLOAD (SAME FOR ALL RUNS):
+   ---------------------------------------
+   PID  Operation           Arrival  Burst  Priority
+   -----------------------------------------------
+   1    Transaction        0       4      3        
+   2    Authentication     0       4      1        
+   3    Reporting          1       2      4        
+   4    Logging            1       4      3        
+   5    Authentication     1       1      3        
+   6    Authentication     2       2      3        
+   7    Reporting          2       3      2        
+   8    Logging            2       5      4        
+   9    Transaction        3       3      1        
+   10   Logging            3       1      1        
+
+=== CROSS-PLATFORM COMPARISON NOTES ===
+1. This workload is IDENTICAL on Windows and Linux
+2. Compare these metrics between platforms:
+   - Total Execution Time (us): Lower is better
+   - Total Overhead Time (us): Lower is better
+   - Efficiency Ratio (%): Higher is better
+   - Scheduler Overhead (us): Lower is better
+3. SJF typically minimizes average waiting time
+4. Platform with lower overhead = better scheduler efficiency

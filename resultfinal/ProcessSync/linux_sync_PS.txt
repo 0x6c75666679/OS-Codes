@@ -1,0 +1,85 @@
+=== BANK TRANSACTION SIMULATION (With Mutex Synchronization) ===
+Initial Account Balance: 1000
+Transaction Amount: 100
+Number of Threads: 10
+
+Thread 0: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 0: Completed - New Balance: 1100
+Thread 3: Started - Current Balance: 1100 | Operation: Withdraw 100
+Thread 3: Completed - New Balance: 1000
+Thread 4: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 4: Completed - New Balance: 1100
+Thread 2: Started - Current Balance: 1100 | Operation: Deposit 100
+Thread 2: Completed - New Balance: 1200
+Thread 8: Started - Current Balance: 1200 | Operation: Deposit 100
+Thread 8: Completed - New Balance: 1300
+Thread 9: Started - Current Balance: 1300 | Operation: Withdraw 100
+Thread 9: Completed - New Balance: 1200
+Thread 1: Started - Current Balance: 1200 | Operation: Withdraw 100
+Thread 1: Completed - New Balance: 1100
+Thread 5: Started - Current Balance: 1100 | Operation: Withdraw 100
+Thread 5: Completed - New Balance: 1000
+Thread 6: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 6: Completed - New Balance: 1100
+Thread 7: Started - Current Balance: 1100 | Operation: Withdraw 100
+Thread 7: Completed - New Balance: 1000
+
+=== FINAL RESULTS ===
+Final Account Balance: 1000
+Expected Balance: 1000
+RESULT: CORRECT (Mutex synchronization successful)
+
+=== PERFORMANCE METRICS ===
+1. TIME METRICS:
+   -----------------
+   Average Turnaround Time:    10.50 ms
+   Average Waiting Time:        0.07 ms
+   Average Response Time:       0.07 ms
+   Average Execution Time:     10.43 ms
+   Average Latency:             0.07 ms
+   Average Overhead:            0.07 ms
+   Average Mutex Wait Time:     0.00 ms
+
+2. SYSTEM PERFORMANCE:
+   --------------------
+   CPU Utilization:         540.52 %
+   Throughput:              518.46 processes/second
+   Mutex Contention:          0.00 %
+
+3. OVERHEAD ANALYSIS:
+   -------------------
+   Total Program Time:       19288 us
+   Total Execution Time:    104255 us
+   Total Overhead Time:        744 us
+   Total Mutex Wait Time:        0 us
+   Scheduler Overhead:       84967 us
+   Per-process Overhead:     74.40 us
+
+4. MICROSECOND TIMINGS:
+   ---------------------
+   Total Latency:             744 us
+   Program Start:        1769563355990804 us (absolute)
+   Program End:          1769563356010092 us (absolute)
+   Execution Duration:      19288 us
+   Real Time Duration:      19288 us
+   Efficiency Ratio:       540.52 %
+
+5. PLATFORM INFORMATION:
+   ----------------------
+   Platform:                Linux
+   CPU Cores:               2
+   Total RAM:               3915 MB
+   Synchronization:         Mutex Lock
+
+6. THREAD DETAILS:
+   ----------------
+   Thread 0: Turnaround=  1.39ms, Exec=  1.27ms, MutexWait=  0.00ms
+   Thread 1: Turnaround= 13.25ms, Exec= 13.11ms, MutexWait=  0.00ms
+   Thread 2: Turnaround=  8.31ms, Exec=  8.21ms, MutexWait=  0.00ms
+   Thread 3: Turnaround=  3.30ms, Exec=  3.23ms, MutexWait=  0.00ms
+   Thread 4: Turnaround=  5.29ms, Exec=  5.23ms, MutexWait=  0.00ms
+   Thread 5: Turnaround= 15.27ms, Exec= 15.19ms, MutexWait=  0.00ms
+   Thread 6: Turnaround= 17.63ms, Exec= 17.56ms, MutexWait=  0.00ms
+   Thread 7: Turnaround= 19.09ms, Exec= 19.03ms, MutexWait=  0.00ms
+   Thread 8: Turnaround= 10.23ms, Exec= 10.20ms, MutexWait=  0.00ms
+   Thread 9: Turnaround= 11.24ms, Exec= 11.22ms, MutexWait=  0.00ms

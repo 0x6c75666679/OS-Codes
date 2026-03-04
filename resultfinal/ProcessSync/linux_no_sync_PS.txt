@@ -1,0 +1,83 @@
+=== BANK TRANSACTION SIMULATION (Without Synchronization) ===
+Initial Account Balance: 1000
+Transaction Amount: 100
+Number of Threads: 10
+
+Thread 0: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 3: Started - Current Balance: 1000 | Operation: Withdraw 100
+Thread 4: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 2: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 7: Started - Current Balance: 1000 | Operation: Withdraw 100
+Thread 8: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 9: Started - Current Balance: 1000 | Operation: Withdraw 100
+Thread 1: Started - Current Balance: 1000 | Operation: Withdraw 100
+Thread 5: Started - Current Balance: 1000 | Operation: Withdraw 100
+Thread 6: Started - Current Balance: 1000 | Operation: Deposit 100
+Thread 5: Completed - New Balance: 900
+Thread 3: Completed - New Balance: 900
+Thread 4: Completed - New Balance: 1100
+Thread 1: Completed - New Balance: 900
+Thread 9: Completed - New Balance: 900
+Thread 7: Completed - New Balance: 900
+Thread 8: Completed - New Balance: 1100
+Thread 2: Completed - New Balance: 1100
+Thread 0: Completed - New Balance: 1100
+Thread 6: Completed - New Balance: 1100
+   
+
+=== FINAL RESULTS ===
+Final Account Balance: 1100
+Expected Balance: 1000
+RESULT: INCORRECT (Race condition detected!)
+Balance discrepancy: 100
+
+=== PERFORMANCE METRICS ===
+1. TIME METRICS:
+   -----------------
+   Average Turnaround Time:     1.99 ms
+   Average Waiting Time:        0.06 ms
+   Average Response Time:       0.06 ms
+   Average Execution Time:      1.93 ms
+   Average Latency:             0.06 ms
+   Average Overhead:            0.06 ms
+
+2. SYSTEM PERFORMANCE:
+   --------------------
+   CPU Utilization:         605.45 %
+   Throughput:             3134.80 processes/second
+
+3. OVERHEAD ANALYSIS:
+   -------------------
+   Total Program Time:        3190 us
+   Total Execution Time:     19314 us
+   Total Overhead Time:        554 us
+   Scheduler Overhead:       16124 us
+   Per-process Overhead:     55.40 us
+
+4. MICROSECOND TIMINGS:
+   ---------------------
+   Total Latency:             554 us
+   Program Start:        1769563312361793 us (absolute)
+   Program End:          1769563312364984 us (absolute)
+   Execution Duration:       3190 us
+   Real Time Duration:       3190 us
+   Efficiency Ratio:       605.45 %
+
+5. PLATFORM INFORMATION:
+   ----------------------
+   Platform:                Linux
+   CPU Cores:               2
+   Total RAM:               3915 MB
+
+6. THREAD DETAILS:
+   ----------------
+   Thread 0: Turnaround=  3.12ms, Exec=  3.04ms, Wait=  0.09ms
+   Thread 1: Turnaround=  1.66ms, Exec=  1.54ms, Wait=  0.13ms
+   Thread 2: Turnaround=  2.50ms, Exec=  2.44ms, Wait=  0.06ms
+   Thread 3: Turnaround=  1.19ms, Exec=  1.15ms, Wait=  0.03ms
+   Thread 4: Turnaround=  1.51ms, Exec=  1.48ms, Wait=  0.03ms
+   Thread 5: Turnaround=  0.84ms, Exec=  0.76ms, Wait=  0.08ms
+   Thread 6: Turnaround=  3.02ms, Exec=  2.96ms, Wait=  0.07ms
+   Thread 7: Turnaround=  2.17ms, Exec=  2.14ms, Wait=  0.03ms
+   Thread 8: Turnaround=  2.21ms, Exec=  2.19ms, Wait=  0.02ms
+   Thread 9: Turnaround=  1.64ms, Exec=  1.62ms, Wait=  0.02ms

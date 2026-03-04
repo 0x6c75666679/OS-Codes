@@ -1,0 +1,112 @@
+=========================================================
+      PRIORITY SCHEDULING ANALYSIS - CONSTANT WORKLOAD
+      Platform: WINDOWS
+      Same 10 processes for fair OS comparison
+      Note: Lower priority number = Higher priority
+=========================================================
+
+=== Process Execution Results (Priority Scheduling) ===
+PID  Operation           Arrival  Burst  Priority  Wait  Turnaround  Response  Start(ms) End(ms)  Exec(ms)
+-----------------------------------------------------------------------------------------------------------
+1    Transaction        0       4      3         11    15          11        1408939   1408956   17.8    
+2    Authentication     0       4      1         0     4           0         1408876   1408893   16.7    
+3    Reporting          1       2      4         21    23          21        1408988   1409004   16.3    
+4    Logging            1       4      3         14    18          14        1408956   1408972   15.9    
+5    Authentication     1       1      3         18    19          18        1408972   1408973   0.7     
+6    Authentication     2       2      3         18    20          18        1408973   1408988   14.6    
+7    Reporting          2       3      2         6     9           6         1408910   1408939   28.6    
+8    Logging            2       5      4         22    27          22        1409004   1409022   18.1    
+9    Transaction        3       3      1         1     4           1         1408893   1408908   15.7    
+10   Logging            3       1      1         4     5           4         1408908   1408910   1.6     
+
+=== Summary Statistics (Priority) ===
+Average Waiting Time:        11.50 ms
+Average Turnaround Time:     14.40 ms
+Average Response Time:       11.50 ms
+Average Execution Time:       2.90 ms
+Priority Inversions:             3
+Final Transaction Units:      1000
+Total Transactions:              2
+Total Execution Time:          146 ms
+Total Real Time:               146 ms
+
+1. TIME METRICS (Priority Scheduling):
+   ----------------------------------
+   Average Turnaround Time:     14.40 ms
+   Average Waiting Time:        11.50 ms
+   Average Response Time:       11.50 ms
+   Average Execution Time:       2.90 ms
+   Average Latency:             64.47 ms
+   Average Overhead:            11.73 ms
+
+2. SYSTEM PERFORMANCE:
+   --------------------
+   CPU Utilization:            100.00 %
+   Throughput:                  68.38 processes/second
+   Priority Inversions:             3
+
+3. OVERHEAD ANALYSIS:
+   -------------------
+   Total Program Time:         146244 us
+   Total Execution Time:       146002 us
+   Total Overhead Time:        117293 us
+   Scheduler Overhead:            242 us
+   Context Switch Overhead:      24 us
+
+4. MICROSECOND TIMINGS:
+   ---------------------
+   Total Latency:             644704 us
+   Program Start:           1408876399 us (absolute)
+   Program End:             1409022643 us (absolute)
+   Execution Duration:        146244 us
+   Real Time Duration:        146244 us
+   Efficiency Ratio:           99.83 %
+
+5. PLATFORM INFORMATION:
+   ----------------------
+   Platform:                Windows
+   CPU Cores:               2
+   Total RAM:               4076 MB
+
+6. CONSTANT WORKLOAD (SAME FOR ALL RUNS):
+   ---------------------------------------
+   PID  Operation           Arrival  Burst  Priority
+   -----------------------------------------------
+   1    Transaction        0       4      3        
+   2    Authentication     0       4      1        
+   3    Reporting          1       2      4        
+   4    Logging            1       4      3        
+   5    Authentication     1       1      3        
+   6    Authentication     2       2      3        
+   7    Reporting          2       3      2        
+   8    Logging            2       5      4        
+   9    Transaction        3       3      1        
+   10   Logging            3       1      1        
+
+7. PRIORITY ANALYSIS:
+   ------------------
+   Priority Distribution:
+   - Priority 1 (Highest): Processes 2, 9, 10
+   - Priority 2:           Process 7
+   - Priority 3:           Processes 1, 4, 5, 6
+   - Priority 4 (Lowest):  Processes 3, 8
+
+   Priority Scheduling Characteristics:
+   - Higher priority processes execute first
+   - Starvation possible for low priority processes
+   - Aging can be used to prevent starvation
+   - Good for real-time systems
+
+=== CROSS-PLATFORM COMPARISON NOTES ===
+1. This workload is IDENTICAL on Windows and Linux
+2. Compare these metrics between platforms:
+   - Total Execution Time (us): Lower is better
+   - Context Switch Overhead (us): Lower is better
+   - Efficiency Ratio (%): Higher is better
+   - Priority Inversions: Lower is better
+3. Priority Scheduling characteristics:
+   - High priority processes get CPU first
+   - Can cause starvation for low priority processes
+   - Good for systems where priority matters (real-time)
+4. Compare with FCFS, SJF, and RR on same platform
+5. Platform with lower overhead = better scheduler efficiency
